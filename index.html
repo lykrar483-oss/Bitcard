@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcard كتيب تعليمات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, 
+                #000000 0%, 
+                #1a1a1a 25%, 
+                #0d0d0d 50%, 
+                #1a1a1a 75%, 
+                #000000 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            color: #ffffff;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(213, 255, 49, 0.05) 1px, transparent 1px),
+                linear-gradient(rgba(213, 255, 49, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 20% 30%, rgba(213, 255, 49, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(213, 255, 49, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(213, 255, 49, 0.08) 0%, transparent 60%);
+            background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBubbles 20s ease-in-out infinite;
+        }
+        
+        @keyframes floatBubbles {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 40px) scale(0.9); }
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(213, 255, 49, 0.3);
+            box-shadow: 
+                0 8px 32px 0 rgba(213, 255, 49, 0.2),
+                inset 0 0 40px rgba(213, 255, 49, 0.05);
+            padding: 50px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(213, 255, 49, 0.1), 
+                transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        h1 {
+            color: #D5FF31;
+            text-align: center;
+            font-size: 4.5em;
+            margin-bottom: 0;
+            text-shadow: 
+                0 0 20px rgba(213, 255, 49, 0.8),
+                0 5px 15px rgba(213, 255, 49, 0.5);
+            font-weight: 900;
+            letter-spacing: 10px;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(213, 255, 49, 0.8)); }
+            50% { filter: drop-shadow(0 0 20px rgba(213, 255, 49, 1)); }
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #D5FF31;
+            font-size: 1.4em;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(213, 255, 49, 0.5);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .info-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .info-item {
+            background: rgba(213, 255, 49, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(213, 255, 49, 0.3);
+            text-align: center;
+            font-weight: 600;
+            color: #D5FF31;
+            box-shadow: 0 4px 16px rgba(213, 255, 49, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(213, 255, 49, 0.4);
+        }
+        
+        .page-section {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: 25px;
+            border: 1px solid rgba(213, 255, 49, 0.3);
+            box-shadow: 0 4px 20px rgba(213, 255, 49, 0.15);
+            position: relative;
+        }
+        
+        .page-label {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            background: linear-gradient(135deg, #D5FF31, #a8cc27);
+            color: #000000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(213, 255, 49, 0.4);
+        }
+        
+        h2 {
+            color: #D5FF31;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h2:first-of-type {
+            margin-top: 30px;
+        }
+        
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #D5FF31, 
+                #a8cc27, 
+                transparent);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            color: #D5FF31;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        
+        h4 {
+            color: #b8e639;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        table {
+            width: 100%;
+            max-width: 800px;
+            margin: 30px auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(213, 255, 49, 0.2);
+        }
+        
+        th, td {
+            padding: 18px;
+            text-align: center;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #D5FF31, #a8cc27);
+            color: #000000;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        td {
+            background: rgba(213, 255, 49, 0.1);
+            backdrop-filter: blur(10px);
+            color: #D5FF31;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(213, 255, 49, 0.2);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .card-symbol {
+            font-size: 1.8em;
+            filter: drop-shadow(0 2px 4px rgba(213, 255, 49, 0.3));
+        }
+        
+        ul {
+            list-style: none;
+            padding-right: 0;
+            margin: 20px 0;
+        }
+        
+        ul li {
+            padding: 12px 0 12px 0;
+            padding-right: 25px;
+            position: relative;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        ul li::before {
+            content: "■";
+            position: absolute;
+            right: 0;
+            color: #D5FF31;
+            font-size: 0.8em;
+            top: 15px;
+        }
+        
+        ol {
+            padding-right: 30px;
+            margin: 20px 0;
+        }
+        
+        ol li {
+            padding: 12px 0;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        strong {
+            color: #D5FF31;
+            font-weight: 700;
+        }
+        
+        p {
+            margin: 15px 0;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+        
+        .example-box {
+            background: linear-gradient(135deg, 
+                rgba(213, 255, 49, 0.15), 
+                rgba(168, 204, 39, 0.15));
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 35px;
+            margin: 30px 0;
+            border-radius: 20px;
+            border: 2px solid rgba(213, 255, 49, 0.4);
+            box-shadow: 0 8px 32px rgba(213, 255, 49, 0.2);
+            position: relative;
+        }
+        
+        .example-label {
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            background: linear-gradient(135deg, #D5FF31, #a8cc27);
+            color: #000000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(213, 255, 49, 0.4);
+        }
+        
+        .code-text {
+            background: rgba(213, 255, 49, 0.2);
+            padding: 4px 10px;
+            border-radius: 8px;
+            color: #D5FF31;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 2px 8px rgba(213, 255, 49, 0.3);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(213, 255, 49, 0.3);
+            color: #D5FF31;
+            font-weight: 600;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+        }
+        
+        .byte-board-visual {
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .glass-card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+                letter-spacing: 5px;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+            }
+            
+            .page-label, .example-label {
+                position: relative;
+                top: 0;
+                left: 0;
+                display: inline-block;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="glass-card">
+        <h1>BITCARD</h1>
+        <p class="subtitle">حيث يلتقي المنطق الرقمي بمتعة اللعب</p>
+        
+        <div class="info-bar">
+            <div class="info-item">👥 عدد اللاعبين: 4 لاعبين</div>
+            <div class="info-item">⏱️ النوع: استراتيجية / تعليمي / ورق</div>
+            <div class="info-item">🧠 الفئة: برمجة وحساب ذهني</div>
+        </div>
+    </div>
+
+    <div class="glass-card page-section">
+        <span class="page-label">المقدمة والمكونات</span>
+        
+        <h2>1. نبذة عن اللعبة</h2>
+        <p>لعبة Bitcard هي تجربة فريدة تجمع بين إثارة ألعاب الورق الكلاسيكية (مثل Rummy) والمنطق الرياضي للنظام الثنائي (Binary System).</p>
+        <p>في هذه اللعبة، أنت لست مجرد لاعب ورق، أنت "معالج بيانات" (Processor) يحاول تجميع الكود الصحيح قبل الآخرين!</p>
+
+        <h2>2. مكونات اللعبة</h2>
+        <p>تحتوي العلبة على 60 بطاقة ولوحات لعب خاصة:</p>
+
+        <h3>أ. لوحة اللعب (The Byte Board)</h3>
+        <p>لكل لاعب لوحة بلاستيكية (أو مستطيل) مقسمة إلى 8 خانات. كل خانة تمثل قيمة عددية تصاعدية من اليمين لليسار (Powers of 2):</p>
+        
+        <table>
+            <tr>
+                <th>الخانة 8</th>
+                <th>الخانة 7</th>
+                <th>الخانة 6</th>
+                <th>الخانة 5</th>
+                <th>الخانة 4</th>
+                <th>الخانة 3</th>
+                <th>الخانة 2</th>
+                <th>الخانة 1</th>
+            </tr>
+            <tr>
+                <td>128</td>
+                <td>64</td>
+                <td>32</td>
+                <td>16</td>
+                <td>8</td>
+                <td>4</td>
+                <td>2</td>
+                <td>1</td>
+            </tr>
+        </table>
+
+        <h3>ب. أوراق اللعب (The Cards)</h3>
+        <p><strong>مجموع الأوراق: 60 ورقة مقسمة كالتالي:</strong></p>
+
+        <h4>بطاقات القيمة (Value Cards) - عددها 32 بطاقة:</h4>
+        <ul>
+            <li>مقسمة على 4 أشكال (Suit): <span class="card-symbol">♥</span> قلب أحمر، <span class="card-symbol">♠</span> قلب أسود (سبيد)، <span class="card-symbol">♦</span> مثلث أحمر (دايموند)، <span class="card-symbol">♣</span> وردة سوداء (كلفس).</li>
+            <li>كل شكل يحتوي على الأرقام: (1, 2, 4, 8, 16, 32, 64, 128).</li>
+        </ul>
+
+        <h4>بطاقات العدم (Null Cards) - عددها 28 بطاقة:</h4>
+        <ul>
+            <li>تحمل القيمة 0.</li>
+            <li>تستخدم لتعطيل الخانات غير المستخدمة.</li>
+        </ul>
+    </div>
+
+    <div class="glass-card page-section">
+        <span class="page-label">التجهيز للعب</span>
+        
+        <h2>3. إعداد اللعبة (Setup)</h2>
+        <p>قبل بدء التحدي، يجب المرور بمرحلتين من القرعة لتحديد "مهمة" كل لاعب:</p>
+
+        <h3>المرحلة الأولى: قرعة الأشكال (Suit Selection)</h3>
+        <ul>
+            <li>يختار كل لاعب "شكلاً" معيناً (مثلاً: زهير يأخذ القلب الأحمر <span class="card-symbol">♥</span>).</li>
+            <li><strong>القاعدة:</strong> لكي يفوز اللاعب، يجب أن تكون البطاقات المفعلة (التي تحمل أرقاماً) من نفس الشكل الذي اختاره حصراً.</li>
+        </ul>
+
+        <h3>المرحلة الثانية: الرقم السري (Target Number)</h3>
+        <ul>
+            <li>يتم كتابة أرقام عشوائية (بين 1 و 255) على قصاصات ورقية وتوضع مقلوبة.</li>
+            <li>يسحب كل لاعب قصاصة واحدة ويحتفظ بها سراً.</li>
+            <li>الرقم الموجود في القصاصة هو "الهدف" الذي يجب على اللاعب تمثيله على لوحته.</li>
+        </ul>
+
+        <h3>التوزيع</h3>
+        <ul>
+            <li>يتم خلط الأوراق (الـ 60 بطاقة) جيداً.</li>
+            <li>يوزع لكل لاعب 8 بطاقات مبدئياً.</li>
+            <li>توضع باقي الأوراق في المنتصف (كومة السحب).</li>
+        </ul>
+    </div>
+
+    <div class="glass-card page-section">
+        <span class="page-label">طريقة اللعب والفوز</span>
+        
+        <h2>4. كيفية اللعب (Gameplay)</h2>
+        <p>تسير اللعبة بنظام الدورات (Turn-based):</p>
+        <ol>
+            <li><strong>السحب:</strong> يسحب اللاعب ورقة من الكومة (أو من الأوراق المرمية حسب الاتفاق).</li>
+            <li><strong>التفكير:</strong> يقارن اللاعب أوراقه مع "الرقم السري" المطلوب منه تمثيله.</li>
+            <li><strong>الإسقاط:</strong> يرمي اللاعب ورقة لا يحتاجها في كومة المهملات.</li>
+            <li>ينتقل الدور للاعب التالي.</li>
+        </ol>
+
+        <h2>5. شرط الفوز</h2>
+        <p>يفوز اللاعب فوراً إذا استطاع ترتيب أوراقه الثمانية على لوحته البلاستيكية بحيث:</p>
+        <ul>
+            <li>مجموع قيم البطاقات يساوي "الرقم السري".</li>
+            <li>بطاقات الأرقام (1s) تكون من نفس "الشكل" الذي اختاره في القرعة.</li>
+            <li>باقي الخانات مملوءة بـ "بطاقات العدم" (0).</li>
+        </ul>
+    </div>
+
+    <div class="glass-card page-section">
+        <span class="page-label">مثال عملي - سيناريو اللعب</span>
+        
+        <h2>مثال توضيحي: جولة "زهير"</h2>
+        <p>لنفترض أن اللاعبين هم: (زهير، أحمد، كرم، حذيفة).</p>
+
+        <div class="example-box">
+            <span class="example-label">مثال تطبيقي</span>
+            
+            <h3>1. الإعداد:</h3>
+            <ul>
+                <li><strong>قرعة الأشكال:</strong> وقع اختيار زهير على (القلب الأحمر <span class="card-symbol">♥</span>).</li>
+                <li><strong>قرعة الأرقام:</strong> سحب زهير القصاصة السرية ووجد الرقم (5).</li>
+            </ul>
+
+            <h3>2. التحليل (ماذا يحتاج زهير؟):</h3>
+            <p>لتمثيل الرقم 5 بنظام الباينري (Binary)، المعادلة هي: <span class="code-text">4+1=5</span></p>
+            <p>إذن، الكود المطلوب هو: <span class="code-text">00000101</span></p>
+
+            <h3>3. الهدف النهائي:</h3>
+            <p>لكي يعلن زهير فوزه، يجب أن تكون لوحته مرتبة كالتالي عند انتهاء دوره</p>
+            
+            <svg class="byte-board-visual" viewBox="0 0 900 180" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- Byte cells -->
+                <rect x="10" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="120" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="230" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="340" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="450" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="560" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.3)" stroke="#D5FF31" stroke-width="3"/>
+                <rect x="670" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.1)" stroke="#D5FF31" stroke-width="2"/>
+                <rect x="780" y="30" width="100" height="120" rx="10" fill="rgba(213, 255, 49, 0.3)" stroke="#D5FF31" stroke-width="3"/>
+                
+                <!-- Values -->
+                <text x="60" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="170" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="280" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="390" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="500" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="610" y="75" font-family="Arial" font-size="40" fill="#D5FF31" text-anchor="middle" filter="url(#glow)" font-weight="bold">4</text>
+                <text x="610" y="120" font-size="35" fill="#D5FF31" text-anchor="middle">♥</text>
+                <text x="720" y="90" font-family="Arial" font-size="36" fill="#D5FF31" text-anchor="middle">0</text>
+                <text x="830" y="75" font-family="Arial" font-size="40" fill="#D5FF31" text-anchor="middle" filter="url(#glow)" font-weight="bold">1</text>
+                <text x="830" y="120" font-size="35" fill="#D5FF31" text-anchor="middle">♥</text>
+                
+                <!-- Result text -->
+                <text x="450" y="170" font-family="Arial" font-size="22" fill="#D5FF31" text-anchor="middle" font-weight="bold">
+                    المجموع = 4 + 1 = 5 ✓
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="glass-card footer">
+        <p>تم تصميم قواعد اللعبة بواسطة Ali Karrar</p>
+        <p>Bitcard Game © 2026</p>
+    </div>
+
+</div>
+
+</body>
+</html>
